@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:mitunes/models/song.dart';
+import 'package:mitunes/screens/home_screen.dart';
+import 'package:mitunes/screens/add_song_screen.dart';
 
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Hive.initFlutter();
@@ -23,9 +25,8 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const Scaffold(
-        body: Center(child: Text('Welcome to MiTunes!'),),
-      ),
+      home: const HomeScreen(),
+      routes: {'/add': (context) => const AddSongScreen()},
     );
   }
 }
